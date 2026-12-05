@@ -1,0 +1,62 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", sans-serif;
+  --font-serif: "Playfair Display", serif;
+}
+
+@layer base {
+  * { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.12) transparent; }
+  body { font-family: var(--font-sans); }
+  button { cursor: pointer; }
+}
+
+.glass-card {
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 26px;
+  background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+  box-shadow: 0 30px 80px rgba(0,0,0,.3);
+  backdrop-filter: blur(24px);
+}
+
+.ambient { position: absolute; border-radius: 999px; filter: blur(90px); pointer-events: none; }
+.ambient-one { width: 380px; height: 380px; top: -130px; right: -100px; background: rgba(179,65,129,.21); }
+.ambient-two { width: 330px; height: 330px; bottom: -120px; left: -100px; background: rgba(98,77,181,.19); }
+.chat-pattern {
+  background-color: #120d18;
+  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.035) 1px, transparent 0);
+  background-size: 25px 25px;
+}
+.tool-button {
+  display: grid; width: 46px; height: 46px; flex: none; place-items: center; border-radius: 999px;
+  color: rgba(255,255,255,.45); transition: .2s ease; background: rgba(255,255,255,.045);
+}
+.tool-button:hover { color: white; background: rgba(255,255,255,.09); }
+.message-bubble { max-width: min(78%, 430px); padding: 10px 13px; box-shadow: 0 8px 26px rgba(0,0,0,.14); }
+.message-mine { border-radius: 20px 20px 5px 20px; background: linear-gradient(135deg, #9b547e, #684b94); }
+.message-theirs { border: 1px solid rgba(255,255,255,.07); border-radius: 20px 20px 20px 5px; background: #241d2c; }
+.wave-bar { animation: wave .7s ease-in-out infinite alternate; }
+@keyframes wave { from { transform: scaleY(.45); opacity: .55; } to { transform: scaleY(1); opacity: 1; } }
+
+.figma-custom-code-fragment {
+  display: contents;
+}
+
+.figma-bypass-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2147483647;
+  transform: translateY(-150%);
+  border-radius: 6px;
+  background: #111827;
+  color: #fff;
+  padding: 8px 12px;
+  font: 600 14px/1.2 system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.figma-bypass-link:focus {
+  transform: translateY(0);
+}
